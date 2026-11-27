@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Reply drafter",
+    "description": "When the agent stops to ask you something, it reads the conversation and drafts a one-line reply above the question card: click Adopt to fill it in and submit, or Another to try again. Nothing happens unless you click. Each question costs one extra model request and reads the last ~40 messages of this session.",
+    "detail": "docs/DETAIL.md"
+  }
+}
