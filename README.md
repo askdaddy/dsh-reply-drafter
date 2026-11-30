@@ -26,16 +26,27 @@
 
 ## 配置
 
-在 `cordis.patch.yml` 的 `config` 里调整：
+配置写在本插件自己的 `cordis.patch.yml`，`id: dsh-reply-drafter` 的 `config` 段：
+
+```yaml
+- insert:
+    - id: dsh-reply-drafter
+      name: '@local/dsh-reply-drafter'
+      config:
+        enabled: true
+        draftStyle: balanced
+```
 
 | 字段 | 默认 | 含义 |
 |---|---|---|
-| `enabled` | `true` | 是否生成建议。 |
+| `enabled` | `true` | 是否生成建议。改成 `false` 立即生效：打开中的提问回到浏览器自带卡片，不必重载。 |
 | `provider` | 当前会话所用 | 生成建议使用的模型提供方。 |
 | `model` | 当前会话所用 | 生成建议使用的模型。 |
 | `draftStyle` | `balanced` | `rational` 最省事最稳妥；`balanced` 平衡；`thorough` 更周全。 |
 | `maxQuestionChars` | `24000` | 问题内容超过该字符数时跳过。 |
-| `timeoutMs` | `25000` | 单次生成的最长等待时间。 |
+| `timeoutMs` | `25000` | 单次生成的最长等待时间（毫秒）。 |
+
+`enabled` 在运行中改动会立即生效；其余字段在下次加载时生效。
 
 ## 代价与数据
 
@@ -44,4 +55,9 @@
 
 ## 卸载
 
-在「插件」页面停用或移除「答复草拟」。停用后提问卡片立即恢复原样，不会有残留。
+两种方式任选：
+
+1. 把 `enabled` 改成 `false`：立即生效，提问卡片恢复原样，模型不再被请求。
+2. 在「插件」页面停用或移除「答复草拟」：下次加载插件树时生效。
+
+两种方式都不会在会话里留下残留。
